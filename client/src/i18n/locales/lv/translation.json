@@ -91,6 +91,13 @@
     "networkErrorTitle": "Tīkla kļūda",
     "networkErrorMessage": "Tīkla kļūda. Lūdzu, mēģiniet vēlāk."
   },
+  "unauthorized": {
+    "code": "403",
+    "title": "Piekļuve liegta",
+    "description": "Jums nav pietiekamu tiesību, lai skatītu šo lapu. Sazinieties ar administratoru, ja uzskatāt, ka tā ir kļūda.",
+    "home": "Uz sākumu",
+    "back": "Atpakaļ"
+  },
   "twoFactor": {
     "title": "Divfaktoru autentifikācija",
     "description": "Pievienojiet papildu drošības līmeni savam kontam",
