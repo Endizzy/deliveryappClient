@@ -1,0 +1,290 @@
+<style>
+    .b2 {
+      --bg: #181A1D;
+      --card: #1F2328;
+      --text: #EDEFF2;
+      --muted: #9BA1AB;
+      --line: rgba(255,255,255,.12);
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      color-scheme: dark;
+    }
+    .b2[data-theme="light"] {
+      --bg: #F7F8FA;
+      --card: #FFFFFF;
+      --text: #111827;
+      --muted: #6B7280;
+      --line: rgba(0,0,0,.12);
+    }
+  
+    .b2-toolbar {
+      display: flex; gap: 8px; align-items: center; margin-bottom: 14px;
+    }
+    .b2-toolbar label {
+      display: inline-flex; gap: 8px; align-items: center;
+      font-size: 13px; color: light-dark(#111827, #EDEFF2);
+    }
+  
+    .b2-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 1100px) { .b2-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 560px) { .b2-grid { grid-template-columns: 1fr; } }
+  
+    .b2-col h3 {
+      margin: 0 0 4px; font-size: 13px; font-weight: 700;
+      color: light-dark(#111827, #EDEFF2);
+    }
+    .b2-col p {
+      margin: 0 0 10px; font-size: 11px; line-height: 1.35;
+      color: light-dark(#6B7280, #9BA1AB); min-height: 2.8em;
+    }
+  
+    .panel {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 12px;
+    }
+    .card h4 {
+      margin: 0 0 2px; font-size: 12px; font-weight: 700; color: var(--text);
+    }
+    .card .sub {
+      margin: 0 0 12px; font-size: 11px; color: var(--muted);
+    }
+    .stack { display: grid; gap: 8px; }
+  
+    .btn {
+      min-height: 44px;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      user-select: none;
+    }
+  
+    /* BAD — текущий AI soft (для сравнения, приглушён) */
+    .bad-note {
+      margin-top: 16px;
+      padding: 12px;
+      border: 1px dashed light-dark(#D1D5DB, #3A3F46);
+      border-radius: 8px;
+    }
+    .bad-note strong {
+      display: block;
+      font-size: 12px;
+      margin-bottom: 8px;
+      color: light-dark(#6B7280, #9BA1AB);
+    }
+    .bad-btn {
+      height: 46px;
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      background: rgba(255,107,107,.12);
+      border: 1px solid rgba(255,107,107,.26);
+      color: #FF8A8A;
+      font-weight: 800;
+      font-size: 14px;
+      opacity: 0.85;
+    }
+  
+    /* 1 Hard Fill — сплошная заливка, белый текст, без soft */
+    .v1 .btn { border-radius: 4px; }
+    .v1 .p { background: light-dark(#111827, #E5E7EB); color: light-dark(#FFF, #111827); }
+    .v1 .s { background: light-dark(#E5E7EB, #3A3F46); color: var(--text); }
+    .v1 .d { background: #C62828; color: #FFFFFF; }
+  
+    /* 2 Plain Text — primary solid, остальное просто текст/линия */
+    .v2 .p {
+      background: light-dark(#111827, #E5E7EB);
+      color: light-dark(#FFF, #111827);
+      border-radius: 4px;
+    }
+    .v2 .s {
+      background: transparent;
+      color: var(--text);
+      border-bottom: 1px solid var(--line);
+      border-radius: 0;
+      min-height: 40px;
+    }
+    .v2 .d {
+      background: transparent;
+      color: #E53935;
+      border-radius: 0;
+      min-height: 40px;
+      font-weight: 800;
+    }
+  
+    /* 3 Tool Bar — одна панель из 3 сегментов */
+    .v3 .seg {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 0.8fr;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .v3 .seg .btn {
+      border-radius: 0;
+      min-height: 48px;
+      border-right: 1px solid var(--line);
+      font-size: 12px;
+    }
+    .v3 .seg .btn:last-child { border-right: 0; }
+    .v3 .p { background: light-dark(#111827, #2A2E35); color: #FFF; }
+    .v3 .s { background: transparent; color: var(--text); }
+    .v3 .d { background: transparent; color: #E53935; }
+  
+    /* 4 Sharp System — 0 radius, жирная рамка, mono */
+    .v4 .btn {
+      border-radius: 0;
+      font-family: ui-monospace, Menlo, Consolas, monospace;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .v4 .p {
+      background: var(--text);
+      color: var(--bg);
+    }
+    .v4 .s {
+      background: transparent;
+      border: 2px solid var(--text);
+      color: var(--text);
+    }
+    .v4 .d {
+      background: transparent;
+      border: 2px solid #C62828;
+      color: #C62828;
+    }
+  
+    /* 5 Raised Plate — нейтральные «физические» кнопки */
+    .v5 .btn {
+      border-radius: 3px;
+      border: 1px solid light-dark(#9CA3AF, #5B616A);
+      background: light-dark(#FFFFFF, #2A2E35);
+      color: var(--text);
+      box-shadow: inset 0 1px 0 light-dark(rgba(255,255,255,.8), rgba(255,255,255,.06));
+    }
+    .v5 .p {
+      background: light-dark(#111827, #111315);
+      border-color: light-dark(#111827, #000);
+      color: #FFFFFF;
+      box-shadow: none;
+    }
+    .v5 .d {
+      background: light-dark(#FFFFFF, #2A2E35);
+      border-color: #C62828;
+      color: #C62828;
+      box-shadow: none;
+    }
+  </style>
+  
+  <div class="b2" id="b2" data-theme="dark">
+    <p class="vis-sr-only">Пять анти-AI вариантов кнопок без мягких tint-заливок.</p>
+  
+    <div class="b2-toolbar">
+      <label>
+        Тема
+        <select class="vis-form-select" id="b2-theme" aria-label="Тема">
+          <option value="dark" selected>Тёмная</option>
+          <option value="light">Светлая</option>
+        </select>
+      </label>
+    </div>
+  
+    <div class="b2-grid">
+      <div class="b2-col">
+        <h3>1. Hard Fill</h3>
+        <p>Сплошные непрозрачные кнопки. Выход — нормальный красный, белый текст.</p>
+        <div class="panel v1"><div class="card">
+          <h4>Управление сменой</h4>
+          <p class="sub">Без soft-tint</p>
+          <div class="stack">
+            <div class="btn p">Начать смену</div>
+            <div class="btn s">Завершить смену</div>
+            <div class="btn d">Выйти</div>
+          </div>
+        </div></div>
+      </div>
+  
+      <div class="b2-col">
+        <h3>2. Plain Text</h3>
+        <p>Одна заливка у primary. Остальное — текст, без цветных «капсул».</p>
+        <div class="panel v2"><div class="card">
+          <h4>Управление сменой</h4>
+          <p class="sub">Минимум декора</p>
+          <div class="stack">
+            <div class="btn p">Начать смену</div>
+            <div class="btn s">Завершить смену</div>
+            <div class="btn d">Выйти</div>
+          </div>
+        </div></div>
+      </div>
+  
+      <div class="b2-col">
+        <h3>3. Tool Bar</h3>
+        <p>Три действия в одной панели, как у tool UI, не как «красивые CTA».</p>
+        <div class="panel v3"><div class="card">
+          <h4>Управление сменой</h4>
+          <p class="sub">Сегменты</p>
+          <div class="seg">
+            <div class="btn p">Старт</div>
+            <div class="btn s">Стоп</div>
+            <div class="btn d">Выйти</div>
+          </div>
+        </div></div>
+      </div>
+  
+      <div class="b2-col">
+        <h3>4. Sharp System</h3>
+        <p>0 radius, mono, uppercase — скорее пульт, чем «современный UI».</p>
+        <div class="panel v4"><div class="card">
+          <h4>Управление сменой</h4>
+          <p class="sub">System / terminal</p>
+          <div class="stack">
+            <div class="btn p">Начать смену</div>
+            <div class="btn s">Завершить смену</div>
+            <div class="btn d">Выйти</div>
+          </div>
+        </div></div>
+      </div>
+  
+      <div class="b2-col">
+        <h3>5. Raised Plate</h3>
+        <p>Нейтральные «пластины». Красный только в бордере и тексте.</p>
+        <div class="panel v5"><div class="card">
+          <h4>Управление сменой</h4>
+          <p class="sub">Физическая кнопка</p>
+          <div class="stack">
+            <div class="btn p">Начать смену</div>
+            <div class="btn s">Завершить смену</div>
+            <div class="btn d">Выйти</div>
+          </div>
+        </div></div>
+      </div>
+    </div>
+  
+    <div class="bad-note">
+      <strong>То, что убираем (твой скрин): soft fill + pastel text</strong>
+      <div class="bad-btn">Выйти</div>
+    </div>
+  </div>
+  
+  <script>
+    (() => {
+      const root = document.getElementById('b2');
+      const theme = document.getElementById('b2-theme');
+      if (!root || !theme) return;
+      const apply = () => { root.dataset.theme = theme.value; };
+      theme.addEventListener('change', apply);
+      apply();
+    })();
+  </script>
