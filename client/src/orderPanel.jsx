@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ChevronDown, Trash2, History, ArrowUp, ArrowDown } from 'lucide-react';
 import { useNavigate } from "react-router-dom";
@@ -223,8 +223,48 @@ const OrderPanel = () => {
     { key: "active", label: t("orderPanel.tabs.active"), count: ordersByTab.active.length },
     { key: "preorders", label: t("orderPanel.tabs.preorders"), count: ordersByTab.preorders.length },
     { key: "completed", label: t("orderPanel.tabs.completed"), count: ordersByTab.completed.length },
-
   ];
+
+  // Status DNA + liquid blob: индикатор под активной вкладкой
+  const tabGroupRef = useRef(null);
+  const tabBlobRef = useRef(null);
+  const tabBtnRefs = useRef({});
+
+  useLayoutEffect(() => {
+    const group = tabGroupRef.current;
+    const blob = tabBlobRef.current;
+    if (!group || !blob) return;
+
+    const placeBlob = () => {
+      if (isHistory) {
+        blob.style.opacity = "0";
+        return;
+      }
+      const btn = tabBtnRefs.current[activeTab];
+      if (!btn) {
+        blob.style.opacity = "0";
+        return;
+      }
+      const groupRect = group.getBoundingClientRect();
+      const btnRect = btn.getBoundingClientRect();
+      blob.style.opacity = "1";
+      blob.style.left = `${btnRect.left - groupRect.left}px`;
+      blob.style.width = `${btnRect.width}px`;
+    };
+
+    placeBlob();
+    window.addEventListener("resize", placeBlob);
+    return () => window.removeEventListener("resize", placeBlob);
+  }, [
+    activeTab,
+    isHistory,
+    tabs[0].count,
+    tabs[1].count,
+    tabs[2].count,
+    tabs[0].label,
+    tabs[1].label,
+    tabs[2].label,
+  ]);
 
   // 24-часовой формат из общей утилиты (h23: без AM/PM и без "24:15" в en-US)
   const safeTime = (iso) => formatClockTime(iso, i18n.language);
@@ -818,72 +858,66 @@ const OrderPanel = () => {
     <div className="order-panel">
       <Header />
 
-      <nav className="nav-tabs">
-        <div>
-          {/* В архиве прошедшего дня создавать заказ нельзя: он всё равно
-              попал бы в сегодняшний день и запутал бы отчёт */}
-          <button
-            className="nav-tab"
-            onClick={() => navigate("/createOrder")}
-            disabled={isHistory}
-            title={
-              isHistory
-                ? t("orderPanel.history.createBlocked", {
-                    defaultValue: "Сначала вернитесь к сегодняшнему дню",
-                  })
-                : undefined
-            }
-          >
-            {t("orderPanel.actions.createOrder")}
-          </button>
-        </div>
-
-        {tabs.map((tab) => (
-          <button
-            key={tab.key}
-            className={`nav-tab ${!isHistory && activeTab === tab.key ? "active" : ""}`}
-            onClick={() => {
-              // Клик по обычной вкладке — это и есть выход из архива
-              if (isHistory) exitHistory();
-              setActiveTab(tab.key);
-            }}
-          >
-            {tab.label}
-            {tab.count > 0 && <span className="tab-badge">{tab.count}</span>}
-          </button>
-        ))}
-
-        <DayPicker
-          value={historyDate}
-          onChange={(key) => (key ? setHistoryDate(key) : exitHistory())}
-          t={t}
-          locale={i18n.language}
-        />
-
-        <div className="nav-actions">
-          {/* <div className="search-box">
-            <svg className="search-icon" viewBox="0 0 24 24" width="16" height="16">
-              <path
-                fill="currentColor"
-                d="M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M9.5,5C7,5 5,7 5,9.5C5,12 7,14 9.5,14C12,14 14,12 14,9.5C14,7 12,5 9.5,5Z"
-              />
-            </svg>
-            <input type="text" placeholder={t("orderPanel.search.placeholder")} />
+      <div className="nav-tabs-wrap">
+        <nav className="nav-tabs">
+          <div className="nav-tabs-side">
+            {/* В архиве прошедшего дня создавать заказ нельзя: он всё равно
+                попал бы в сегодняшний день и запутал бы отчёт */}
+            <button
+              type="button"
+              className="nav-chip nav-chip--primary"
+              onClick={() => navigate("/createOrder")}
+              disabled={isHistory}
+              title={
+                isHistory
+                  ? t("orderPanel.history.createBlocked", {
+                      defaultValue: "Сначала вернитесь к сегодняшнему дню",
+                    })
+                  : undefined
+              }
+            >
+              {t("orderPanel.actions.createOrder")}
+            </button>
           </div>
 
-          <select className="filter-select">
-            <option>{t("orderPanel.filter.all")}</option>
-            <option>{t("orderPanel.filter.byCourier")}</option>
-            <option>{t("orderPanel.filter.byAmount")}</option>
-          </select> */}
-          {/* prediction */}
-        <div>
-          <button className="nav-tab" onClick={() => navigate("/orderPrediction")}>
-            Predictions
-          </button>
-        </div>
-        </div>
-      </nav>
+          <div
+            className="nav-tab-group"
+            ref={tabGroupRef}
+            data-tone={!isHistory ? activeTab : ""}
+          >
+            <div className="nav-tab-blob" ref={tabBlobRef} aria-hidden />
+            {tabs.map((tab) => (
+              <button
+                key={tab.key}
+                type="button"
+                ref={(el) => {
+                  tabBtnRefs.current[tab.key] = el;
+                }}
+                className={`nav-tab nav-tab--tone-${tab.key} ${
+                  !isHistory && activeTab === tab.key ? "active" : ""
+                }`}
+                onClick={() => {
+                  // Клик по обычной вкладке — это и есть выход из архива
+                  if (isHistory) exitHistory();
+                  setActiveTab(tab.key);
+                }}
+              >
+                {tab.label}
+                {tab.count > 0 && <span className="tab-badge">{tab.count}</span>}
+              </button>
+            ))}
+          </div>
+
+          <div className="nav-tabs-side nav-tabs-side--end">
+            <DayPicker
+              value={historyDate}
+              onChange={(key) => (key ? setHistoryDate(key) : exitHistory())}
+              t={t}
+              locale={i18n.language}
+            />
+          </div>
+        </nav>
+      </div>
 
       <div className="orders-container">
         {isHistory && (

@@ -29,10 +29,12 @@
     cursor: pointer;
     padding: 0;
     z-index: 2;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
 }
 
 .dp-clear:hover {
     background: #fee2e2;
+    color: #b91c1c;
 }
 
 /* ── Поповер ── */
@@ -208,8 +210,3 @@
     border-color: #b45309;
 }
 
-/* Кнопка создания заказа, заблокированная в режиме истории */
-.nav-tab:disabled {
-    opacity: .45;
-    cursor: not-allowed;
-}

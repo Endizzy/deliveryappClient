@@ -130,7 +130,7 @@ export default function DayPicker({ value, onChange, t, locale = "ru" }) {
     <div className="dp-wrap" ref={wrapRef}>
       <button
         type="button"
-        className={`nav-tab dp-tab ${value ? "active" : ""}`}
+        className={`nav-chip dp-tab ${value ? "is-active" : ""}`}
         onClick={() => setOpen((v) => !v)}
         title={t("orderPanel.history.tabHint", {
           defaultValue: "Заказы за прошедший день",
