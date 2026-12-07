@@ -3,7 +3,7 @@ import {
   Users, Search, Percent, Euro, Megaphone, X, ShoppingBag,
   Calendar, Tag, Send, Trash2, ReceiptText, Phone as PhoneIcon,
   ChevronDown, ChevronRight, CreditCard, Banknote, AlertTriangle,
-  SlidersHorizontal,
+  SlidersHorizontal, Bike,
 } from "lucide-react";
 import "./customersTab.css";
 import { formatCents, toCents } from "../../utils/money.js";
@@ -560,13 +560,19 @@ export default function CustomersTab({ API, authHeaders, t, ui }) {
                                   )}
 
                                   <div className="cust-pay-summary">
-                                    <div className="cust-pay-method">
-                                      {/* «Оплачен» и «Перечислением» — денег на руки нет,
-                                          поэтому иконка не купюра, а карта */}
-                                      {o.paymentMethod === "cash"
-                                        ? <Banknote size={15} />
-                                        : <CreditCard size={15} />}
-                                      Оплата: {PAYMENT_LABEL[o.paymentMethod] || o.paymentMethod || "—"}
+                                    <div className="cust-pay-meta">
+                                      <div className="cust-pay-method">
+                                        {/* «Оплачен» и «Перечислением» — денег на руки нет,
+                                            поэтому иконка не купюра, а карта */}
+                                        {o.paymentMethod === "cash"
+                                          ? <Banknote size={15} />
+                                          : <CreditCard size={15} />}
+                                        Оплата: {PAYMENT_LABEL[o.paymentMethod] || o.paymentMethod || "—"}
+                                      </div>
+                                      <div className="cust-pay-method">
+                                        <Bike size={15} />
+                                        Курьер: {o.courierName?.trim() ? o.courierName : "—"}
+                                      </div>
                                     </div>
                                     <div className="cust-pay-rows">
                                       <div><span>Позиции</span><span>{toEUR(o.amountSubtotal)}</span></div>

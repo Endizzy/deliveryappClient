@@ -140,6 +140,9 @@
   display: flex; align-items: flex-start; justify-content: space-between;
   gap: 16px; flex-wrap: wrap;
 }
+.cust-pay-meta {
+  display: flex; flex-direction: column; gap: 8px;
+}
 .cust-pay-method {
   display: inline-flex; align-items: center; gap: 7px;
   font-size: 13px; font-weight: 600; color: #475569;
