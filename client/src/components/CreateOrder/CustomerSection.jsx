@@ -21,6 +21,7 @@ const CustomerSection = ({
   customerAddresses = [],
   onPickAddress,
   onNewAddress,
+  onDeleteAddress,
   addressSuggest,
   minDate,
   minTimeToday,
@@ -129,6 +130,7 @@ const CustomerSection = ({
               formData={formData}
               onPick={onPickAddress}
               onNew={onNewAddress}
+              onDelete={onDeleteAddress}
             />
           )}
         </div>

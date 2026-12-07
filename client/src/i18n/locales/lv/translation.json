@@ -293,7 +293,9 @@
       "showLess": "Sakļaut",
       "delete": "Dzēst adresi",
       "new": "Pievienot jaunu adresi",
-      "deleteSoon": "Adrešu dzēšana drīz būs pieejama — adrese vēl nav dzēsta"
+      "deleteConfirmTitle": "Paslēpt adresi?",
+      "deleteConfirmMessage": "Adrese “{{address}}” vairs netiks piedāvāta formā. Pasūtījumu vēsture nemainīsies.",
+      "deleteError": "Neizdevās paslēpt adresi. Mēģiniet vēlreiz"
     },
     "suggest": {
       "title": "Izvēlieties adresi no saraksta",

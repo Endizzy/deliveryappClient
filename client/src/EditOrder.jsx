@@ -672,7 +672,7 @@ const EditOrder = () => {
     }
   };
 
-  const customerAddresses = useCustomerAddresses({
+  const { addresses: customerAddresses, hideAddress } = useCustomerAddresses({
     phone: formData.phone,
     API,
     authHeaders,
@@ -903,6 +903,7 @@ const EditOrder = () => {
                       formData={formData}
                       onPick={pickCustomerAddress}
                       onNew={startNewAddress}
+                      onDelete={hideAddress}
                     />
                   </div>
                 )}

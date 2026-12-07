@@ -731,7 +731,7 @@ const CreateOrder = () => {
   }, [geo]);
 
   // ── Прошлые адреса клиента (чипы под телефоном) ──
-  const customerAddresses = useCustomerAddresses({
+  const { addresses: customerAddresses, hideAddress } = useCustomerAddresses({
     phone: formData.phone,
     API,
     authHeaders,
@@ -1038,6 +1038,7 @@ const CreateOrder = () => {
               customerAddresses={customerAddresses}
               onPickAddress={pickCustomerAddress}
               onNewAddress={startNewAddress}
+              onDeleteAddress={hideAddress}
               addressSuggest={{
                 items: addressSuggest.items,
                 onPick: pickSuggestion,

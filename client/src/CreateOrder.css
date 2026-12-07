@@ -1520,3 +1520,130 @@
 .co-addr-new:hover {
     background: #f5f7ff;
 }
+
+/* ── Confirm dialog (тот же вид, что OwnerDialog в Settings) ──────────────── */
+.owner-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, .44);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+}
+
+.owner-modal-card {
+    width: min(720px, 92vw);
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, .25);
+}
+
+.owner-modal-header {
+    padding: 14px 16px;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.owner-modal-body {
+    padding: 16px;
+}
+
+.owner-modal-footer {
+    padding: 12px 16px;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.od-card {
+    max-width: 420px;
+    width: 100%;
+}
+
+.od-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.od-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    color: #2563eb;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.od-icon.is-danger {
+    background: #fef2f2;
+    border-color: #fecaca;
+    color: #dc2626;
+}
+
+.od-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.od-message {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.55;
+    color: #475569;
+}
+
+.owner-primary-btn,
+.owner-secondary-btn,
+.owner-icon {
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.owner-primary-btn {
+    color: white;
+    background: var(--app-gradient);
+    box-shadow: 0 6px 16px rgba(102, 126, 234, .25);
+}
+
+.owner-primary-btn:hover {
+    transform: translateY(-1px);
+}
+
+.owner-primary-btn.od-danger {
+    background: #dc2626;
+    border-color: #dc2626;
+}
+
+.owner-primary-btn.od-danger:hover {
+    background: #b91c1c;
+    border-color: #b91c1c;
+}
+
+.owner-secondary-btn {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.owner-icon {
+    background: #f1f5f9;
+    color: #475569;
+    padding: 8px;
+    border-radius: 10px;
+}
