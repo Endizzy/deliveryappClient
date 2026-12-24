@@ -3,6 +3,7 @@ import { ArrowLeft } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import styles from "./OrderPrediction.module.css";
+import Loader from "../../components/Loader/Loader.jsx";
 
 const OrderPrediction = () => {
   const [forecast, setForecast] = useState(null);
@@ -48,7 +49,11 @@ const OrderPrediction = () => {
   };
 
   if (loading) {
-    return <div className={styles.ownerEmpty}>Loading forecast...</div>;
+    return (
+      <div className={styles.predictionPage}>
+        <Loader variant="journal" label={t("orderPrediction.loading", { defaultValue: "Загрузка прогноза…" })} />
+      </div>
+    );
   }
 
   if (error) {

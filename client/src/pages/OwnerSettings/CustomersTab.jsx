@@ -8,6 +8,7 @@ import {
 import "./customersTab.css";
 import { formatCents, toCents } from "../../utils/money.js";
 import CustomersFilters from "./CustomersFilters.jsx";
+import Loader from "../../components/Loader/Loader.jsx";
 import { useCustomersFilterStore } from "../../store/customersFilterStore.js";
 import {
   filterCustomers, sortCustomers, collectDiscountOptions,
@@ -361,7 +362,7 @@ export default function CustomersTab({ API, authHeaders, t, ui }) {
           </thead>
           <tbody>
             {loading ? (
-              <tr><td colSpan={8} className="cust-empty">Загрузка…</td></tr>
+              <tr><td colSpan={8} className="cust-empty"><Loader variant="rows" surface="light" rows={4} label="Загрузка…" /></td></tr>
             ) : filtered.length === 0 ? (
               <tr>
                 <td colSpan={8} className="cust-empty">
@@ -494,7 +495,7 @@ export default function CustomersTab({ API, authHeaders, t, ui }) {
             </div>
             <div className="owner-modal-body">
               {ordersModal.loading ? (
-                <div className="cust-empty">Загрузка…</div>
+                <Loader variant="rows" surface="light" rows={3} label="Загрузка…" />
               ) : ordersModal.items.length === 0 ? (
                 <div className="cust-empty">Заказов нет</div>
               ) : (

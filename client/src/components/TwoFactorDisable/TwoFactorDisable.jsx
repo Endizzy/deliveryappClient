@@ -1,6 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { X, ShieldOff, AlertTriangle, Loader2 } from 'lucide-react';
+import { X, ShieldOff, AlertTriangle } from 'lucide-react';
+import Loader from '../Loader/Loader.jsx';
 import styles from './TwoFactorDisable.module.css';
 import useNotification from '../../hooks/useNotification.jsx';
 
@@ -144,7 +145,7 @@ export default function TwoFactorDisable({ isOpen, onClose, onSuccess }) {
                     >
                         {loading ? (
                             <>
-                                <Loader2 className={styles.spinner} size={18} />
+                                <Loader variant="button" />
                                 {t('twoFactor.disabling')}
                             </>
                         ) : (

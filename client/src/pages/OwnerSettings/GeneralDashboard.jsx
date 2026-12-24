@@ -4,6 +4,7 @@ import {
 } from "lucide-react";
 import "./generalDashboard.css";
 import useDashboardSummary from "../../hooks/useDashboardSummary.js";
+import Loader from "../../components/Loader/Loader.jsx";
 import { formatCents, toCents } from "../../utils/money.js";
 
 const eur = (n) => `€${formatCents(toCents(Number(n) || 0))}`;
@@ -68,6 +69,7 @@ export default function GeneralDashboard({ API, authHeaders, t, settingsOpen, on
 
   return (
     <div className="gd">
+      {loading && summary ? <Loader variant="thread" label={T("loading")} /> : null}
       {/* Заголовок + период */}
       <div className="gd-head">
         <div>

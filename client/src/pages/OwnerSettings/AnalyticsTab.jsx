@@ -1,9 +1,10 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
-import { AlertTriangle, RefreshCw } from "lucide-react";
+import { AlertTriangle } from "lucide-react";
 import "./analyticsTab.css";
 import { formatCents, toCents } from "../../utils/money.js";
+import Loader from "../../components/Loader/Loader.jsx";
 
 const RIGA = [56.94937, 24.10525];
 const toEUR = (n) => `€${formatCents(toCents(Number(n) || 0))}`;
@@ -341,7 +342,7 @@ export default function AnalyticsTab({ API, authHeaders }) {
           <div ref={containerRef} className="an-map" />
           {loading && (
             <div className="an-overlay">
-              <RefreshCw size={16} className="an-spin" /> Загружаем заказы…
+              <Loader variant="locator" surface="light" label="Загружаем заказы…" />
             </div>
           )}
           {!loading && !error && summary?.mapped === 0 && (

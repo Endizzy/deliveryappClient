@@ -5,6 +5,7 @@ import {
 import "./orderAuditTab.css";
 import { formatCents, toCents } from "../../utils/money.js";
 import useOrderAudit from "../../hooks/useOrderAudit.js";
+import Loader from "../../components/Loader/Loader.jsx";
 import {
   periodRange, initials, pageNumbers, parseSchedule, parseCreated, toCsv, localDateTime,
 } from "../../utils/orderAuditView.js";
@@ -291,6 +292,7 @@ export default function OrderAuditTab({ API, authHeaders, t }) {
           )}
 
           <div className={`oa-card${loading ? " is-loading" : ""}`}>
+            {loading && data ? <Loader variant="thread" surface="light" label={L("loading", "Загрузка…")} /> : null}
             <div className="oa-scroll">
               <table className="oa-table">
                 <thead>
@@ -307,7 +309,9 @@ export default function OrderAuditTab({ API, authHeaders, t }) {
                   {!items.length && (
                     <tr>
                       <td colSpan={6} className="oa-empty">
-                        {loading && !data ? L("loading", "Загрузка…") : L("empty", "За выбранный период изменений нет")}
+                        {loading && !data ? (
+                          <Loader variant="rows" surface="light" rows={4} label={L("loading", "Загрузка…")} />
+                        ) : L("empty", "За выбранный период изменений нет")}
                       </td>
                     </tr>
                   )}

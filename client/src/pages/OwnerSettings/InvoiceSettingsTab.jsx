@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Save, FileText, Mail, MessageSquare, Building2, Globe, Phone } from "lucide-react";
 import styles from "../InvoiceSettings/InvoiceSettings.module.css";
 import InvoiceTemplate from "../InvoiceSettings/InvoiceTemplate.jsx";
+import Loader from "../../components/Loader/Loader.jsx";
 
 // Настройка накладной как вкладка OwnerSettings (форма слева + превью справа).
 export default function InvoiceSettingsTab({ API, authHeaders, t, ui }) {
@@ -63,7 +64,7 @@ export default function InvoiceSettingsTab({ API, authHeaders, t, ui }) {
         <div className="owner-card-header">
           <div className="owner-card-title">{t("invoiceSettings.main.invoiceEdit")}</div>
           <button className="owner-primary-btn" onClick={handleSave} disabled={saving}>
-            <Save size={16} />{" "}
+            {saving ? <Loader variant="button" /> : <Save size={16} />}{" "}
             {saving ? t("invoiceSettings.actions.save") : t("invoiceSettings.buttons.save")}
           </button>
         </div>

@@ -104,7 +104,6 @@ export default function CustomerNotesPanel({ phone, API, authHeaders, onUnauthor
 
       {expanded && (
         <>
-          {loading && notes.length === 0 && <div className="cn-empty">…</div>}
           {!loading && notes.length === 0 && (
             <div className="cn-empty">
               {t("customerNotes.empty", { defaultValue: "Заметок о клиенте пока нет" })}

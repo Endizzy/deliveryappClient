@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import styles from "./userProfile.module.css";
 import Header from "../../components/Header/Header.jsx";
 import TwoFactorSection from "../../components/TwoFactorSection/TwoFactorSection.jsx";
+import Loader from "../../components/Loader/Loader.jsx";
 import { useTranslation } from "react-i18next";
 import useUserStore from "../../store/userStore.js";
 
@@ -59,7 +60,7 @@ export default function UserProfile() {
   if (loading) {
     return (
       <div className={styles.page}>
-        <div className={styles.content}>{t("userProfile.loading")}</div>
+        <Loader variant="page" surface="light" label={t("userProfile.loading")} />
       </div>
     );
   }

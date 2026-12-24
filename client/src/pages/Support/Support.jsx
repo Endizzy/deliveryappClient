@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import Header from "../../components/Header/Header.jsx";
 import useNotification from "../../hooks/useNotification.jsx";
 import styles from "./Support.module.css";
+import Loader from "../../components/Loader/Loader.jsx";
 
 const API = import.meta.env.VITE_API_URL;
 const FILTERS = ["all", "open", "answered", "closed"];
@@ -315,7 +316,7 @@ export default function Support() {
 
             <div className={styles.list}>
               {loadingList ? (
-                <div className={styles.empty}>{t("support.loading")}</div>
+                <Loader variant="rows" surface="light" rows={3} label={t("support.loading")} />
               ) : visibleTickets.length === 0 ? (
                 <div className={styles.empty}>
                   <div className={styles.emptyTitle}>{t("support.emptyTitle")}</div>
@@ -395,7 +396,7 @@ export default function Support() {
                     className={styles.btnPrimary}
                     disabled={submitting || !ready}
                   >
-                    {submitting ? t("support.sending") : t("support.send")}
+                    {submitting ? <><Loader variant="button" />{t("support.sending")}</> : t("support.send")}
                   </button>
                 </div>
               </form>
@@ -404,7 +405,7 @@ export default function Support() {
             {mode === "thread" && (
               <div className={styles.thread}>
                 {loadingDetail && !detail ? (
-                  <div className={styles.empty}>{t("support.loading")}</div>
+                  <Loader variant="journal" surface="light" label={t("support.loading")} />
                 ) : !detail ? (
                   <div className={styles.empty}>{t("support.selectTicket")}</div>
                 ) : (
@@ -477,7 +478,7 @@ export default function Support() {
                           className={styles.btnPrimary}
                           disabled={submitting || !reply.trim()}
                         >
-                          {submitting ? t("support.sending") : t("support.reply")}
+                          {submitting ? <><Loader variant="button" />{t("support.sending")}</> : t("support.reply")}
                         </button>
                       </form>
                     )}

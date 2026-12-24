@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { X, RotateCcw, History, ChevronDown, ChevronUp, TicketPercent } from "lucide-react";
 import { formatCents, toCents, discountedUnitCents } from "../../utils/money.js";
 import "./pastOrders.css";
+import Loader from "../Loader/Loader.jsx";
 
 /**
  * Прошлые заказы клиента с кнопкой «Повторить».
@@ -91,9 +92,12 @@ export default function PastOrdersModal({
 
         <div className="po-body">
           {loading && (
-            <div className="po-empty">
-              {t("createOrder.pastOrders.loading", { defaultValue: "Загружаем…" })}
-            </div>
+            <Loader
+              variant="rows"
+              surface="light"
+              rows={3}
+              label={t("createOrder.pastOrders.loading", { defaultValue: "Загружаем…" })}
+            />
           )}
 
           {!loading && error && <div className="po-error">{error}</div>}

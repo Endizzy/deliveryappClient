@@ -3,6 +3,7 @@ import { useNavigate, Navigate } from "react-router-dom";
 import Header from "../../components/Header/Header.jsx";
 import { useTranslation } from "react-i18next";
 import styles from "./Report.module.css";
+import Loader from "../../components/Loader/Loader.jsx";
 
 const API = import.meta.env.VITE_API_URL;
 
@@ -200,7 +201,7 @@ export default function Report() {
             onClick={loadReport}
             disabled={loading}
           >
-            {loading ? t("report.loading") : t("report.loadButton")}
+            {loading ? <><Loader variant="button" />{t("report.loading")}</> : t("report.loadButton")}
           </button>
         </div>
 
@@ -303,6 +304,10 @@ export default function Report() {
               </div>
             </div>
           </div>
+        )}
+
+        {loading && rows.length === 0 && (
+          <Loader variant="rows" surface="light" rows={4} label={t("report.loading")} />
         )}
 
         {!loading && rows.length === 0 && !error && (

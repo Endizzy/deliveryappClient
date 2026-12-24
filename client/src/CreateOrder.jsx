@@ -22,6 +22,7 @@ import useCustomerAddresses from "./hooks/useCustomerAddresses.js";
 import useCustomerLookup from "./hooks/useCustomerLookup.js";
 import useOrderItems from "./hooks/useOrderItems.js";
 import { useBlockUpdate } from "./hooks/useBlockUpdate.js";
+import Loader from "./components/Loader/Loader.jsx";
 import CustomerSection from "./components/CreateOrder/CustomerSection.jsx";
 import useAddressSuggest, { suggestionToAddress } from "./hooks/useAddressSuggest.js";
 import DeliverySection from "./components/CreateOrder/DeliverySection.jsx";
@@ -1041,6 +1042,7 @@ const CreateOrder = () => {
               onDeleteAddress={hideAddress}
               addressSuggest={{
                 items: addressSuggest.items,
+                loading: addressSuggest.loading,
                 onPick: pickSuggestion,
                 onClose: closeAddressSuggest,
               }}
@@ -1311,7 +1313,7 @@ const CreateOrder = () => {
                   disabled={isSubmitting}
                   onClick={handleSubmit}
                 >
-                  <Save size={16} />{" "}
+                  {isSubmitting ? <Loader variant="button" /> : <Save size={16} />}{" "}
                   {isSubmitting
                     ? t("createOrder.buttons.creating")
                     : t("createOrder.buttons.create")}
@@ -1365,6 +1367,9 @@ const CreateOrder = () => {
           locale={i18n.language}
         />
       </div>
+      {isSubmitting && (
+        <Loader variant="seam" label={t("createOrder.buttons.creating")} />
+      )}
     </div>
   );
 };

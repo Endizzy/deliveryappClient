@@ -1,6 +1,6 @@
 /* Dashboard владельца. Фон страницы — из темы (.owner-page → --app-gradient),
    здесь своего градиента нет: карточки белые, заливки — var(--app-gradient). */
-.gd { display: flex; flex-direction: column; gap: 16px; color: #1e293b; }
+.gd { position: relative; display: flex; flex-direction: column; gap: 16px; color: #1e293b; }
 .gd * { box-sizing: border-box; }
 
 .gd-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; color: #fff; }

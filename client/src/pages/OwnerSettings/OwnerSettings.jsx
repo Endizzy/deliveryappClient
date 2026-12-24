@@ -16,6 +16,7 @@ import LoyaltyTab from "./LoyaltyTab.jsx";
 import OrderAuditTab from "./OrderAuditTab.jsx";
 import GeneralDashboard from "./GeneralDashboard.jsx";
 import OwnerDialog, { useOwnerDialog } from "./OwnerDialog.jsx";
+import Loader from "../../components/Loader/Loader.jsx";
 import { useTranslation } from "react-i18next";
 import { formatCents, toCents } from "../../utils/money.js";
 
@@ -601,7 +602,9 @@ export default function OwnerSettings() {
   if (loading) {
     return (
       <div className="owner-page">
-        <div className="owner-content">{t("ownerSettings.loading")}</div>
+        <div className="owner-content">
+          <Loader variant="page" label={t("ownerSettings.loading")} />
+        </div>
       </div>
     );
   }
@@ -1193,7 +1196,9 @@ export default function OwnerSettings() {
             </div>
 
             <div className="owner-tbody">
-              {staffLoading && <div className="owner-empty">{t("ownerSettings.staff.loading")}</div>}
+              {staffLoading && (
+                <Loader variant="rows" surface="light" rows={4} label={t("ownerSettings.staff.loading")} />
+              )}
 
               {!staffLoading && filteredStaff.map((u, idx) => (
                 <div key={u.id} className="owner-row owner-grid-5">

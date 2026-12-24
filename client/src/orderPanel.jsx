@@ -10,6 +10,7 @@ import { useNow } from "./provider/TimeContext";
 import { formatDuration, formatClockTime } from "./utils/time/time.js";
 import { useTranslation } from "react-i18next";
 import FilterPanel from "./components/FilterPanel/FilterPanel.jsx";
+import Loader from "./components/Loader/Loader.jsx";
 import DayPicker, { formatDayKey } from "./components/OrderPanel/DayPicker.jsx";
 import { useFilterStore } from "./store/filterStore";
 
@@ -920,6 +921,12 @@ const OrderPanel = () => {
       </div>
 
       <div className="orders-container">
+        {historyLoading && (
+          <Loader
+            variant="thread"
+            label={t("orderPanel.history.loading", { defaultValue: "Загружаем заказы за день…" })}
+          />
+        )}
         {isHistory && (
           <div className="history-bar">
             <span className="history-bar-text">
@@ -1189,6 +1196,15 @@ const OrderPanel = () => {
                 </div>
               </div>
             ))}
+
+            {historyLoading && orders.length === 0 && (
+              <Loader
+                variant="rows"
+                surface="light"
+                rows={4}
+                label={t("orderPanel.history.loading", { defaultValue: "Загружаем заказы за день…" })}
+              />
+            )}
 
             {orders.length === 0 && !historyLoading && (
               <div className="owner-empty">

@@ -1,6 +1,7 @@
 import React from "react";
 import { MapPin, Check, CheckCircle2, Maximize2 } from "lucide-react";
 import AddressMapPicker from "./AddressMapPicker.jsx";
+import Loader from "../Loader/Loader.jsx";
 
 // Блок проверки адреса доставки на карте:
 // кнопка «Проверить» → геокодинг, inline-карта с перетаскиваемым маркером,
@@ -46,7 +47,7 @@ const AddressMapField = ({
           onClick={onVerifyAddress}
           disabled={geoLoading || !formData.street.trim()}
         >
-          <MapPin size={16} />
+          {geoLoading ? <Loader variant="button" /> : <MapPin size={16} />}
           {geoLoading
             ? t("createOrder.map.verifying", { defaultValue: "Проверяем…" })
             : t("createOrder.map.verify", {

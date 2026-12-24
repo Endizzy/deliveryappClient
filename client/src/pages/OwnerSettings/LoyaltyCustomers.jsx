@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Users, Gift, Search, RefreshCw, Clock, AlertTriangle } from "lucide-react";
 import { formatLoyaltyValue } from "../../utils/money.js";
+import Loader from "../../components/Loader/Loader.jsx";
 
 const PAGE_SIZE = 30;
 
@@ -180,7 +181,7 @@ export default function LoyaltyCustomers({ API, authHeaders, t, enabled = false,
 
       {/* Список */}
       {state.loading && !data ? (
-        <div className="lo-cl-empty">{t("loyalty.loading", { defaultValue: "Загрузка…" })}</div>
+        <Loader variant="rows" surface="light" rows={4} label={t("loyalty.loading", { defaultValue: "Загрузка…" })} />
       ) : items.length === 0 ? (
         !state.error && (
           <div className="lo-cl-empty">

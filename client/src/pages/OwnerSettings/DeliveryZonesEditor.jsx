@@ -5,6 +5,7 @@ import "@geoman-io/leaflet-geoman-free";
 import "@geoman-io/leaflet-geoman-free/dist/leaflet-geoman.css";
 import { Save, Upload, Trash2, MapPin, Check, AlertCircle } from "lucide-react";
 import { kmlToZones } from "../../utils/kml.js";
+import Loader from "../../components/Loader/Loader.jsx";
 import "./deliveryZones.css";
 
 const RIGA = [56.94937, 24.10525];
@@ -415,7 +416,7 @@ export default function DeliveryZonesEditor({ API, authHeaders, t }) {
             </div>
           </div>
 
-          {loading && <div className="owner-empty">{tr("ownerSettings.loading", "Загрузка…")}</div>}
+          {loading && <Loader variant="rows" surface="light" rows={3} label={tr("ownerSettings.loading", "Загрузка…")} />}
 
           {!loading && items.length === 0 && (
             <div className="dz-empty">

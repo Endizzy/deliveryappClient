@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Save, FileText, Mail, MessageSquare, Building2, Globe, Phone } from "lucide-react";
 import styles from "./InvoiceSettings.module.css";
 import Header from "../../components/Header/Header.jsx";
+import Loader from "../../components/Loader/Loader.jsx";
 import InvoiceTemplate from "./InvoiceTemplate.jsx";
 import { useTranslation } from "react-i18next";
 
@@ -95,7 +96,9 @@ export default function InvoiceSettings() {
   if (loading) {
     return (
       <div className="owner-page">
-        <div className="owner-content">{t("invoiceSettings.actions.loading")}</div>
+        <div className="owner-content">
+          <Loader variant="journal" label={t("invoiceSettings.actions.loading")} />
+        </div>
       </div>
     );
   }
@@ -133,7 +136,7 @@ export default function InvoiceSettings() {
                 onClick={handleSave}
                 disabled={saving}
               >
-                <Save size={16} /> {saving ? t("invoiceSettings.actions.save") : t("invoiceSettings.buttons.save")}
+                {saving ? <Loader variant="button" /> : <Save size={16} />} {saving ? t("invoiceSettings.actions.save") : t("invoiceSettings.buttons.save")}
               </button>
             </div>
 

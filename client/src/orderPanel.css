@@ -328,6 +328,7 @@
 
 /* Orders Container — continues the same themed gradient under the nav capsule */
 .orders-container {
+    position: relative;
     flex: 1;
     padding: 14px 16px 24px;
     overflow-x: auto;

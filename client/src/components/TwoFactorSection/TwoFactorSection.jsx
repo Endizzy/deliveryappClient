@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Shield, ShieldCheck, ShieldOff, Loader2 } from 'lucide-react';
+import { Shield, ShieldCheck, ShieldOff } from 'lucide-react';
 import styles from './TwoFactorSection.module.css';
+import Loader from '../Loader/Loader.jsx';
 import TwoFactorSetup from '../TwoFactorSetup/TwoFactorSetup.jsx';
 import TwoFactorDisable from '../TwoFactorDisable/TwoFactorDisable.jsx';
 
@@ -52,10 +53,7 @@ export default function TwoFactorSection() {
     if (loading) {
         return (
             <div className={styles.card}>
-                <div className={styles.loadingContainer}>
-                    <Loader2 className={styles.spinner} size={24} />
-                    <span>{t('twoFactor.loadingStatus')}</span>
-                </div>
+                <Loader variant="journal" surface="light" label={t('twoFactor.loadingStatus')} />
             </div>
         );
     }

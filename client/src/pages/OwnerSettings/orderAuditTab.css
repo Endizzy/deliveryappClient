@@ -82,7 +82,7 @@
 .oa-switch input:focus-visible + i { box-shadow: 0 0 0 3px rgba(102, 126, 234, .3); }
 
 /* Таблица */
-.oa-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; }
+.oa-card { position: relative; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; }
 .oa-card.is-loading .oa-scroll { opacity: .6; transition: opacity .15s; }
 .oa-scroll { overflow-x: auto; }
 .oa-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 860px; }

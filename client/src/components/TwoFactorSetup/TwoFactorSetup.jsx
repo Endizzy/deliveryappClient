@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { X, Shield, Copy, Check, AlertCircle, Loader2 } from 'lucide-react';
+import { X, Shield, Copy, Check, AlertCircle } from 'lucide-react';
+import Loader from '../Loader/Loader.jsx';
 import QRCode from 'qrcode';
 import styles from './TwoFactorSetup.module.css';
 import useNotification from '../../hooks/useNotification.jsx';
@@ -183,10 +184,7 @@ export default function TwoFactorSetup({ isOpen, onClose, onSuccess }) {
                 </div>
 
                 {step === 'loading' && (
-                    <div className={styles.loadingContainer}>
-                        <Loader2 className={styles.spinner} size={40} />
-                        <p>{t('twoFactor.loading')}</p>
-                    </div>
+                    <Loader variant="journal" surface="light" label={t('twoFactor.loading')} />
                 )}
 
                 {step === 'setup' && (
@@ -255,7 +253,7 @@ export default function TwoFactorSetup({ isOpen, onClose, onSuccess }) {
                         >
                             {loading ? (
                                 <>
-                                    <Loader2 className={styles.spinner} size={18} />
+                                    <Loader variant="button" />
                                     {t('twoFactor.verifying')}
                                 </>
                             ) : (

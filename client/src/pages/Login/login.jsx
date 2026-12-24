@@ -2,7 +2,8 @@ import React, { useState, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import styles from "./login.module.css";
-import { RefreshCcw, Shield, Loader2, ArrowLeft } from 'lucide-react';
+import { RefreshCcw, Shield, ArrowLeft } from 'lucide-react';
+import Loader from "../../components/Loader/Loader.jsx";
 import useNotification from "../../hooks/useNotification.jsx";
 import useUserStore from "../../store/userStore.js";
 
@@ -243,7 +244,7 @@ const Login = () => {
                         >
                             {loading ? (
                                 <>
-                                    <Loader2 className={styles.spinner} size={18} />
+                                    <Loader variant="button" />
                                     {t('twoFactor.verifying')}
                                 </>
                             ) : (
@@ -359,7 +360,7 @@ const Login = () => {
                             className={styles.btnPrimary}
                             disabled={loading}
                         >
-                            {loading ? t('login.loggingIn') : t('login.loginButton')}
+                            {loading ? <><Loader variant="button" />{t('login.loggingIn')}</> : t('login.loginButton')}
                         </button>
                     </form>
 

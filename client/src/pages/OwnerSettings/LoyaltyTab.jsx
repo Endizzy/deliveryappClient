@@ -7,6 +7,7 @@ import "./loyaltyTab.css";
 import LoyaltyCustomers from "./LoyaltyCustomers.jsx";
 import { formatCents, toCents } from "../../utils/money.js";
 import { useBlockUpdate } from "../../hooks/useBlockUpdate.js";
+import Loader from "../../components/Loader/Loader.jsx";
 
 // Пример заказа для предпросмотра, €
 const EXAMPLE_ORDER_EUR = 40;
@@ -233,7 +234,7 @@ export default function LoyaltyTab({ API, authHeaders, t, ui }) {
   if (!loaded) {
     return (
       <section className="owner-card lo-loading">
-        {t("loyalty.loading", { defaultValue: "Загрузка…" })}
+        <Loader variant="page" surface="light" compact label={t("loyalty.loading", { defaultValue: "Загрузка…" })} />
       </section>
     );
   }
@@ -493,7 +494,7 @@ export default function LoyaltyTab({ API, authHeaders, t, ui }) {
             onClick={handleSave}
             disabled={saving || hasErrors || !dirty || !ready}
           >
-            <Save size={16} />
+            {saving ? <Loader variant="button" /> : <Save size={16} />}
             {saving
               ? t("loyalty.saving", { defaultValue: "Сохранение…" })
               : t("loyalty.save", { defaultValue: "Сохранить" })}

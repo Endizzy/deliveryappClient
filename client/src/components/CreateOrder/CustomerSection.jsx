@@ -4,6 +4,7 @@ import { formatPhoneInput } from "../../utils/phone.js";
 import TimeSelect24 from "./TimeSelect24.jsx";
 import AddressSuggestList from "./AddressSuggestList.jsx";
 import CustomerAddressList from "./CustomerAddressList.jsx";
+import Loader from "../Loader/Loader.jsx";
 
 // Секция «Данные клиента»: контакты, адрес и — последним пунктом — тип заказа
 // (текущий / предзаказ) вместе с датой и временем предзаказа.
@@ -72,7 +73,11 @@ const CustomerSection = ({
           {errors.phone && <span className="error-text">{errors.phone}</span>}
 
           {!errors.phone && phoneLookupState === "loading" && (
-            <span className="hint muted">Ищем прошлый заказ клиента…</span>
+            <Loader
+              variant="locator"
+              surface="light"
+              label={t("createOrder.lookup.loading", { defaultValue: "Ищем прошлый заказ клиента…" })}
+            />
           )}
 
           {!errors.phone &&
@@ -157,6 +162,14 @@ const CustomerSection = ({
           />
         </div>
       </div>
+
+      {addressSuggest?.loading && (
+        <Loader
+          variant="locator"
+          surface="light"
+          label={t("createOrder.suggest.loading", { defaultValue: "Ищем адрес…" })}
+        />
+      )}
 
       {addressSuggest && (
         <AddressSuggestList

@@ -853,7 +853,7 @@ const EditOrder = () => {
 
       <div className="form-container">
         {isLoading ? (
-          <Loader />
+          <Loader variant="journal" label={t("loadingSpin.title")} hint={t("loadingSpin.desc")} />
         ) : (
           <div className="co-shell">
             <div className="co-feed">
@@ -928,6 +928,13 @@ const EditOrder = () => {
                   </div>
                 </div>
 
+                {addressSuggest.loading && (
+                  <Loader
+                    variant="locator"
+                    surface="light"
+                    label={t("createOrder.suggest.loading", { defaultValue: "Ищем адрес…" })}
+                  />
+                )}
                 <AddressSuggestList
                   items={addressSuggest.items}
                   onPick={pickSuggestion}
@@ -1492,7 +1499,7 @@ const EditOrder = () => {
 
                 <div className="co-rail-actions">
                   <button type="button" className="btn-primary" disabled={isSaving} onClick={handleSave}>
-                    <Save size={16} />{" "}
+                    {isSaving ? <Loader variant="button" /> : <Save size={16} />}{" "}
                     {isSaving
                       ? t("createOrder.buttons.creating", { defaultValue: "Сохранение..." })
                       : t("createOrder.buttons.save", { defaultValue: "Сохранить изменения" })}
@@ -1528,6 +1535,12 @@ const EditOrder = () => {
           </div>
         )}
       </div>
+      {isSaving && (
+        <Loader
+          variant="seam"
+          label={t("createOrder.buttons.creating", { defaultValue: "Сохранение..." })}
+        />
+      )}
     </div>
   );
 };
