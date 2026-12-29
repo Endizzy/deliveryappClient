@@ -4,6 +4,8 @@ import Header from "../../components/Header/Header.jsx";
 import { useTranslation } from "react-i18next";
 import styles from "./Report.module.css";
 import Loader from "../../components/Loader/Loader.jsx";
+import Fireworks from "../../components/Fireworks/Fireworks.jsx";
+import { useTheme } from "../../provider/ThemeContext.jsx";
 
 const API = import.meta.env.VITE_API_URL;
 
@@ -45,6 +47,8 @@ function initials(name) {
 export default function Report() {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
+  const { snowEnabled } = useTheme();
+  const [salute, setSalute] = useState(0);
 
   const [startDate, setStartDate] = useState(toDayKey(new Date()));
   const [endDate, setEndDate] = useState(toDayKey(new Date()));
@@ -157,6 +161,7 @@ export default function Report() {
 
   return (
     <div className={styles.report_page}>
+      {snowEnabled && <Fireworks shot={salute} />}
       <Header />
 
       <div className={styles.report_content}>
@@ -198,7 +203,10 @@ export default function Report() {
 
           <button
             className={styles.report_load_btn}
-            onClick={loadReport}
+            onClick={() => {
+              if (snowEnabled) setSalute((n) => n + 1);
+              loadReport();
+            }}
             disabled={loading}
           >
             {loading ? <><Loader variant="button" />{t("report.loading")}</> : t("report.loadButton")}
