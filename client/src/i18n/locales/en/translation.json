@@ -923,6 +923,10 @@
       "selectAria": "Select theme",
       "themes": {}
     },
+    "snow": {
+      "title": "Snow",
+      "aria": "Show snow"
+    },
     "sound": {
       "title": "Notification sound",
       "aria": "Notification sound"

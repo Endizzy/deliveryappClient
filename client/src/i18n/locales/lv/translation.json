@@ -924,6 +924,10 @@
       "selectAria": "Izvēlēties tēmu",
       "themes": {}
     },
+    "snow": {
+      "title": "Sniegs",
+      "aria": "Rādīt sniegu"
+    },
     "sound": {
       "title": "Paziņojumu skaņa",
       "aria": "Paziņojumu skaņa"

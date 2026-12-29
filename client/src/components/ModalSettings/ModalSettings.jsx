@@ -1,6 +1,6 @@
 import React from "react";
 import styles from "./ModalSettings.module.css";
-import { X, MonitorCog, PaintbrushVertical, BellRing } from "lucide-react";
+import { X, MonitorCog, PaintbrushVertical, BellRing, Snowflake } from "lucide-react";
 import { useTheme } from "../../provider/ThemeContext.jsx";
 import useNotification from "../../hooks/useNotification.jsx";
 import { useSound } from "../../provider/SoundContext.jsx";
@@ -8,7 +8,7 @@ import { useTranslation } from "react-i18next";
 
 export default function ModalSettings({ isOpen, onClose }) {
   const { t } = useTranslation();
-  const { changeTheme, themeKey } = useTheme();
+  const { changeTheme, themeKey, snowEnabled, setSnowEnabled } = useTheme();
   const notify = useNotification();
   const { soundEnabled, setSoundEnabled, unlock, notifier } = useSound();
 
@@ -85,6 +85,28 @@ export default function ModalSettings({ isOpen, onClose }) {
                 <option value="midnightTheme">Midnight</option>
                 <option value="deepOceanTheme">Deep Ocean</option>
               </select>
+            </div>
+          </div>
+
+          <div className={styles.settingsCard}>
+            <div className={styles.cardTitle}>
+              <Snowflake className={styles.bellIcon} />
+              <h3>{t("modalSettings.snow.title")}</h3>
+            </div>
+            <div className={styles.cardAction}>
+              <div className={styles.switchRow}>
+                <label className={styles.switch} aria-label={t("modalSettings.snow.aria")}>
+                  <input
+                    className={styles.switchInput}
+                    type="checkbox"
+                    checked={snowEnabled}
+                    onChange={(e) => setSnowEnabled(e.target.checked)}
+                  />
+                  <span className={styles.switchTrack}>
+                    <span className={styles.switchThumb} />
+                  </span>
+                </label>
+              </div>
             </div>
           </div>
 

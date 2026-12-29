@@ -28,12 +28,23 @@
 }
 
 .logo_icon {
+    position: relative;
     width: 65px;
     height: 60px;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+}
+
+.logo_icon a {
+    display: flex;
+    width: 100%;
+    height: 100%;
+}
+
+.santa_hat {
+    display: none;
 }
 
 .logo_image {
@@ -44,6 +55,11 @@
 
 .logo_text {
     white-space: nowrap;
+}
+
+.logo_letter {
+    position: relative;
+    display: inline-block;
 }
 
 .header_right {
@@ -404,5 +420,81 @@
 
     .header_icons {
         gap: 14px;
+    }
+}
+
+/* Шапка Деда Мороза на первой букве названия и снежинки на кнопках шапки. */
+:global(html.winter) .icon_btn,
+:global(html.winter) .mobile_menu_btn {
+    position: relative;
+}
+
+:global(html.winter) .santa_hat {
+    display: block;
+    position: absolute;
+    top: -2px;
+    left: -10px;
+    width: 26px;
+    height: 19px;
+    pointer-events: none;
+    z-index: 2;
+    transform: rotate(-8deg);
+    transform-origin: 58% 100%;
+    filter: drop-shadow(0 1px 1px rgba(15, 23, 42, 0.4));
+}
+
+:global(html.winter) .santa_hat svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+:global(html.winter) .icon_btn::before,
+:global(html.winter) .mobile_menu_btn::before {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: calc(50% + 8px);
+    width: 11px;
+    height: 11px;
+    pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1.1' stroke-linecap='round'%3E%3Cpath d='M6 1.2v9.6M1.2 6h9.6M2.4 2.4l7.2 7.2M9.6 2.4 2.4 9.6'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+    opacity: 0.92;
+}
+
+:global(html.winter) .icon_btn::after {
+    content: "";
+    position: absolute;
+    top: 7px;
+    left: calc(50% - 16px);
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: #fff;
+    pointer-events: none;
+    opacity: 0.85;
+}
+
+:global(html.winter) .icon_content:nth-child(2n) .icon_btn::before {
+    left: calc(50% - 18px);
+    top: 4px;
+}
+
+:global(html.winter) .icon_content:nth-child(2n) .icon_btn::after {
+    left: calc(50% + 12px);
+    top: 3px;
+}
+
+:global(html.winter) .icon_content:nth-child(3n) .icon_btn::before {
+    left: calc(50% + 4px);
+    top: 1px;
+}
+
+@media (min-width: 1440px) {
+    :global(html.winter) .santa_hat {
+        top: -2;
+        left: -11px;
+        width: 30px;
+        height: 22px;
     }
 }

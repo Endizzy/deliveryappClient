@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useEffect } from "react";
 import { themes } from "../themes/themes";
 import ModalSettings from "../components/ModalSettings/ModalSettings.jsx";
+import Snowfall from "../components/Snowfall/Snowfall.jsx";
 
 const ThemeContext = createContext();
 
@@ -36,6 +37,12 @@ export const ThemeProvider = ({ children }) => {
 
     // settings modal state available globally via theme context
     const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+    // снег выключен, пока пользователь сам его не включит
+    const [snowEnabled, setSnowEnabled] = useState(() => localStorage.getItem("snowEnabled") === "1");
+
+    useEffect(() => {
+        localStorage.setItem("snowEnabled", snowEnabled ? "1" : "0");
+    }, [snowEnabled]);
     const openSettings = () => setIsSettingsOpen(true);
     const closeSettings = () => setIsSettingsOpen(false);
 
@@ -49,10 +56,13 @@ export const ThemeProvider = ({ children }) => {
                 themeKey, 
                 openSettings,
                 closeSettings, 
-                isSettingsOpen 
+                isSettingsOpen,
+                snowEnabled,
+                setSnowEnabled,
             }}
         >
             {children}
+            <Snowfall />
             <ModalSettings isOpen={isSettingsOpen} onClose={closeSettings} />
         </ThemeContext.Provider>
     );
