@@ -184,6 +184,31 @@ const OrderPanel = () => {
   const filters = useFilterStore((state) => state.filters);
   const hasActiveFilters = useFilterStore((state) => state.hasActiveFilters);
 
+  const applyFilters = (ordersToFilter) => {
+    return ordersToFilter.filter((order) => {
+      // Фильтр по статусу
+      if (filters.status.length > 0 && !filters.status.includes(order.status)) {
+        return false;
+      }
+
+      // Фильтр по ресторану
+      if (filters.restaurant.length > 0) {
+        if (!filters.restaurant.includes(order.pickupName)) {
+          return false;
+        }
+      }
+
+      // Фильтр по курьеру
+      if (filters.courier.length > 0) {
+        if (!filters.courier.includes(order.courierName)) {
+          return false;
+        }
+      }
+
+      return true;
+    });
+  };
+
   const now = useNow();
   const getOrderDuration = (order, nowMs) => {
     if (!order?.createdAt) return "";
@@ -220,10 +245,12 @@ const OrderPanel = () => {
   const [historyError, setHistoryError] = useState("");
   const isHistory = historyDate != null;
 
+  // Бейджи вкладок считают заказы после тех же фильтров, что и таблица:
+  // если выбран курьер и видно только его 5 заказов, счётчик тоже 5.
   const tabs = [
-    { key: "active", label: t("orderPanel.tabs.active"), count: ordersByTab.active.length },
-    { key: "preorders", label: t("orderPanel.tabs.preorders"), count: ordersByTab.preorders.length },
-    { key: "completed", label: t("orderPanel.tabs.completed"), count: ordersByTab.completed.length },
+    { key: "active", label: t("orderPanel.tabs.active"), count: applyFilters(ordersByTab.active).length },
+    { key: "preorders", label: t("orderPanel.tabs.preorders"), count: applyFilters(ordersByTab.preorders).length },
+    { key: "completed", label: t("orderPanel.tabs.completed"), count: applyFilters(ordersByTab.completed).length },
   ];
 
   // Status DNA + liquid blob: индикатор под активной вкладкой
@@ -794,31 +821,6 @@ const OrderPanel = () => {
       case "cancelled": return "status-cancelled"; // красный — необратимое закрытие заказа
       default: return "status-default";
     }
-  };
-
-  const applyFilters = (ordersToFilter) => {
-    return ordersToFilter.filter((order) => {
-      // Фильтр по статусу
-      if (filters.status.length > 0 && !filters.status.includes(order.status)) {
-        return false;
-      }
-
-      // Фильтр по ресторану
-      if (filters.restaurant.length > 0) {
-        if (!filters.restaurant.includes(order.pickupName)) {
-          return false;
-        }
-      }
-
-      // Фильтр по курьеру
-      if (filters.courier.length > 0) {
-        if (!filters.courier.includes(order.courierName)) {
-          return false;
-        }
-      }
-
-      return true;
-    });
   };
 
   // В режиме истории вкладки не участвуют: показываем снапшот выбранного дня
